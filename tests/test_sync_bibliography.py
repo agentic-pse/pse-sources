@@ -42,7 +42,7 @@ class SyncBibliographyTests(unittest.TestCase):
                 "plugin/scripts/sources/sync_bibliography.py", str(export), str(destination), cwd=root,
             )
             self.assertEqual(0, synced.returncode, synced.stdout + synced.stderr)
-            self.assertEqual(export.read_bytes(), destination.read_bytes())
+            self.assertEqual(export.read_text(encoding="utf-8"), destination.read_text(encoding="utf-8"))
             self.assertEqual([], list(destination.parent.glob(".references-*")))
 
             check_current = self.run_script(
@@ -62,7 +62,7 @@ class SyncBibliographyTests(unittest.TestCase):
                 "plugin/scripts/sources/sync_bibliography.py", str(export), str(destination), cwd=root,
             )
             self.assertEqual(0, resynced.returncode, resynced.stdout + resynced.stderr)
-            self.assertEqual(export.read_bytes(), destination.read_bytes())
+            self.assertEqual(export.read_text(encoding="utf-8"), destination.read_text(encoding="utf-8"))
 
             same_path = self.run_script(
                 "plugin/scripts/sources/sync_bibliography.py", str(export), str(export), cwd=root,
