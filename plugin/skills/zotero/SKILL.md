@@ -36,7 +36,7 @@ the library, without asking, through `pse-zotero acquire` as the
 [acquisition section](../../references/sources/zotero-companion.md#writes-acquisition-and-bibliography)
 directs. Each call adds one identified paper; finding papers belongs to
 `pse:research`. Follow the canonical
-[Zotero acquisition rules](https://github.com/tannerpolley/agentic-pse/blob/main/pse-zotero/ZOTERO_ACQUISITION.md)
+[Zotero acquisition rules](https://github.com/agentic-pse/agentic-pse/blob/main/pse-zotero/ZOTERO_ACQUISITION.md)
 for route eligibility and publisher/browser boundaries.
 
 For every other Zotero write — including metadata corrections, collection

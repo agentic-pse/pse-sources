@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 
 
 DEFAULT_TIMEOUT = 15.0
-USER_AGENT = "Agentic-PSE-Citation-Verifier/1.0 (https://github.com/tannerpolley/agentic-pse)"
+USER_AGENT = "Agentic-PSE-Citation-Verifier/1.0 (https://github.com/agentic-pse/agentic-pse)"
 TITLE_MATCH_THRESHOLD = 0.80
 
 ENTRY_START_RE = re.compile(r"@([A-Za-z]+)\s*([{(])")

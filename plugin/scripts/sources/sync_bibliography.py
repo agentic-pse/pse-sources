@@ -6,7 +6,11 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
+import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "kit"))
+from pse_contract import bibliography_is_current  # noqa: E402
 
 
 def main() -> int:
@@ -18,21 +22,19 @@ def main() -> int:
 
     source = args.source.expanduser().resolve()
     destination = args.destination.expanduser().resolve()
-    if not source.is_file():
-        parser.error(f"Better BibTeX export does not exist: {source}")
-    if source.suffix.casefold() != ".bib" or destination.suffix.casefold() != ".bib":
-        parser.error("source and destination must be .bib files")
-    if source == destination:
-        parser.error("source and destination must differ")
+    try:
+        current = bibliography_is_current(source, destination)
+    except ValueError as exc:
+        parser.error(str(exc))
 
-    content = source.read_bytes()
-    current = destination.read_bytes() if destination.is_file() else None
-    if current == content:
+    if current:
         print(f"Bibliography is current: {destination}")
         return 0
     if args.check:
         print(f"Bibliography differs: {destination}")
         return 1
+
+    content = source.read_bytes()
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary = tempfile.mkstemp(prefix=".references-", dir=destination.parent)
