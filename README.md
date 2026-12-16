@@ -9,6 +9,9 @@ Scientists and engineers can check BibTeX records against public registries
 with `cite` and recover data from published figures with `digitize`.
 Neither skill requires Zotero. The optional `zotero` skill uses the
 [`pse-zotero` companion](pse-zotero/README.md) to search a library and inspect PDF evidence.
+It is part of the Agentic PSE family and interoperates softly with core `pse`
+and `pse-visualize` when installed through the shared hash-locked `plugin/kit/`
+agreement.
 
 ![A reaction curve with calibration ticks and recovered points alongside a citation audit showing verified, mismatched, retracted, and unverified records](docs/gallery/images/sources-overview.png)
 
@@ -55,7 +58,7 @@ python3 install.py --target ~/.local/share/pse-sources
 # python3 install.py --layout flat --target ~/.claude/skills --packs sources
 ```
 
-## Worked studies in Agentic PSE
+## Worked studies using core Agentic PSE
 
 - [IDAES recycle convergence rescue](https://github.com/agentic-pse/agentic-pse/tree/main/examples/idaes-convergence-rescue)
 - [HDA recycle global optimization and PC-SAFT vapor–liquid equilibrium](https://github.com/agentic-pse/agentic-pse/tree/main/examples/hda-recycle-optimization)

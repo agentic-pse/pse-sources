@@ -1,6 +1,6 @@
 """Run with Python 3, Pillow 10.2.0 and DejaVu Sans (regular, bold and mono)."""
 
-from math import exp, sqrt
+from math import exp
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -42,34 +42,34 @@ def plot(draw):
 
     curve = [point(i / 20) for i in range(201)]
     draw.line([(x * S, y * S) for x, y in curve], TEAL, 4 * S)
-    for x, y in curve[10::15] + [(258, 213)]:
+    for x, y in curve[10::15]:
         draw.ellipse(((x - 5) * S, (y - 5) * S, (x + 5) * S, (y + 5) * S),
                      "#ffda63", INK, 2 * S)
+    box(draw, (240, 198, 430, 252), "white", 8, RULE)
+    draw.ellipse(((258 - 5) * S, (213 - 5) * S, (258 + 5) * S, (213 + 5) * S),
+                 "#ffda63", INK, 2 * S)
     label(draw, 275, 213, "Recovered points", 15, INK, "-Bold")
     label(draw, 252, 237, "+  Calibration ticks", 15, BLUE, "-Bold")
-    # Illustrative offsets of independent check ticks from the calibrated grid.
-    offsets = (0.2, -0.4, 0.1, -0.3)
-    rms = sqrt(sum(d * d for d in offsets) / len(offsets))
-    label(draw, 24, 342, f"Calibration RMS error   {rms:.2f} px", 15, TEAL, "-Bold")
+    label(draw, 24, 342, "Outputs   CSV  ·  provenance JSON  ·  QA overlay", 15, TEAL, "-Bold")
     label(draw, 24, 365, "CSV   series, x, y, pixel_x, pixel_y", 15, INK, "Mono")
 
 
 def audit(draw):
     rows = [
-        ("vapor", "Crossref", "Metadata match", "VERIFIED", TEAL, "#d5f3eb"),
-        ("rates", "DataCite", "Year differs", "MISMATCH", "#874905", "#ffebc6"),
-        ("film", "OpenAlex", "Retraction flag", "RETRACTED", "#a0233f", "#ffe1e7"),
-        ("draft", "arXiv", "No record found", "UNVERIFIED", MUTED, "#e5edf4"),
+        ("vapor", "10.5555/vapor", "Crossref", "Metadata match", "VERIFIED", TEAL, "#d5f3eb"),
+        ("rates", "10.5555/rates", "DataCite", "Year differs", "MISMATCH", "#874905", "#ffebc6"),
+        ("film", "10.5555/film", "OpenAlex", "Retraction flag", "RETRACTED", "#a0233f", "#ffe1e7"),
+        ("draft", "arXiv:2501.00000", "arXiv", "No record found", "UNVERIFIED", MUTED, "#e5edf4"),
     ]
-    for x, title in [(511, "Citation key / DOI"), (668, "Registry / finding"), (832, "Status")]:
+    for x, title in [(511, "Key / identifier"), (678, "Registry / finding"), (832, "Status")]:
         label(draw, x, 99, title, 14, MUTED, "-Bold")
-    for i, (key, registry, reason, status, color, background) in enumerate(rows):
+    for i, (key, identifier, registry, reason, status, color, background) in enumerate(rows):
         y = 139 + i * 52
         box(draw, (511, y - 26, 936, y - 25), RULE)
         label(draw, 511, y - 10, "demo_" + key, 15, INK, "-Bold")
-        label(draw, 511, y + 10, "10.5555/" + key, 14, MUTED, "Mono")
-        label(draw, 668, y - 10, registry, 15, INK, "-Bold")
-        label(draw, 668, y + 10, reason, 14, MUTED)
+        label(draw, 511, y + 10, identifier, 14, MUTED, "Mono")
+        label(draw, 678, y - 10, registry, 15, INK, "-Bold")
+        label(draw, 678, y + 10, reason, 14, MUTED)
         box(draw, (816, y - 15, 939, y + 15), background, 6)
         label(draw, 877.5, y, status, 14, color, "-Bold", "mm")
     label(draw, 511, 342, "4 entries checked", 15, TEAL, "-Bold")
