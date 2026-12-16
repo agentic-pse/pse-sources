@@ -1,16 +1,21 @@
 # Agentic PSE Sources
 
-*Tool-agnostic BibTeX citation verification, bibliography snapshot synchronization, Zotero library and PDF evidence, and calibrated figure digitization for process systems engineering*
+*Citation verification, calibrated figure digitization, and optional Zotero library searches for scientists and engineers*
 
 [![Validate PSE Sources](https://github.com/agentic-pse/pse-sources/actions/workflows/validate.yml/badge.svg)](https://github.com/agentic-pse/pse-sources/actions/workflows/validate.yml)
 
-**Agentic PSE Sources** (`pse-sources`) is the bibliographic verification,
-Zotero evidence, and figure-digitization plugin in the Agentic PSE modular
-family, housing both the `pse-sources` plugin (`plugin/`) and the optional
-`pse-zotero` Python companion (`pse-zotero/`). It works standalone (`cite` and
-`digitize` require no Zotero installation) and interoperates softly with core
-`pse` and `pse-visualize` when installed through the shared hash-locked
-`plugin/kit/` agreement.
+**Agentic PSE Sources** (`pse-sources`) works standalone in any repository.
+Scientists and engineers can check BibTeX records against public registries
+with `cite` and recover data from published figures with `digitize`.
+Neither skill requires Zotero. The optional `zotero` skill uses the
+[`pse-zotero` companion](pse-zotero/README.md) to search a library and inspect PDF evidence.
+It is part of the Agentic PSE family and interoperates softly with core `pse`
+and `pse-visualize` when installed through the shared hash-locked `plugin/kit/`
+agreement.
+
+![A reaction curve with calibration ticks and recovered points alongside a citation audit showing verified, mismatched, retracted, and unverified records](docs/gallery/images/sources-overview.png)
+
+*Synthetic reaction data and fictional citations illustrate both workflows. [Reproduce the preview](docs/gallery/sources/render_sources_overview.py).*
 
 ## Skills
 
@@ -52,6 +57,11 @@ python3 install.py --target ~/.local/share/pse-sources
 # Or install in flat layout:
 # python3 install.py --layout flat --target ~/.claude/skills --packs sources
 ```
+
+## Worked studies using core Agentic PSE
+
+- [IDAES recycle convergence rescue](https://github.com/agentic-pse/agentic-pse/tree/main/examples/idaes-convergence-rescue)
+- [HDA recycle global optimization and PC-SAFT vapor–liquid equilibrium](https://github.com/agentic-pse/agentic-pse/tree/main/examples/hda-recycle-optimization)
 
 ## Documentation
 
